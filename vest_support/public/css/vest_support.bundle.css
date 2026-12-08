@@ -213,7 +213,7 @@
 	height: 40px;
 	flex-shrink: 0;
 	border-radius: 12px;
-	background: url("/assets/company_erp/images/vest-support.svg") center / cover no-repeat;
+	background: url("/assets/vest_support/images/vest-support.svg") center / cover no-repeat;
 	box-shadow: 0 8px 18px -10px rgb(23 29 43 / 60%);
 }
 
