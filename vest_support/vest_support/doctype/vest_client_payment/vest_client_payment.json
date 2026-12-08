@@ -1,0 +1,54 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "payment_date",
+  "amount",
+  "covers_until",
+  "mode",
+  "reference"
+ ],
+ "fields": [
+  {
+   "fieldname": "payment_date",
+   "fieldtype": "Date",
+   "label": "Payment date",
+   "reqd": 1,
+   "default": "Today",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "label": "Amount",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "covers_until",
+   "fieldtype": "Date",
+   "label": "Covers until",
+   "reqd": 1,
+   "in_list_view": 1,
+   "description": "The client has access up to and including this date."
+  },
+  {
+   "fieldname": "mode",
+   "fieldtype": "Select",
+   "label": "Mode",
+   "options": "Bank Transfer\nUPI\nCard\nCheque\nCash\nOther",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "reference",
+   "fieldtype": "Data",
+   "label": "Reference",
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "module": "Vest Support",
+ "name": "Vest Client Payment",
+ "permissions": []
+}

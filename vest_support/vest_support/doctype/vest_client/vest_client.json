@@ -1,0 +1,234 @@
+{
+ "autoname": "field:client_name",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "client_name",
+  "site_name",
+  "contact_email",
+  "column_break_1",
+  "status",
+  "paid_until",
+  "grace_days",
+  "section_workspace",
+  "workspace_status",
+  "workspace_owner",
+  "workspace_country",
+  "workspace_timezone",
+  "provisioning_id",
+  "section_plan",
+  "plan",
+  "permissions_html",
+  "overrides",
+  "section_payments",
+  "payments",
+  "section_access",
+  "included_apps",
+  "included_modules",
+  "column_break_2",
+  "sync_status",
+  "applied_policy_revision",
+  "section_notes",
+  "notes"
+ ],
+ "fields": [
+  {
+   "fieldname": "client_name",
+   "fieldtype": "Data",
+   "label": "Client name",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "site_name",
+   "fieldtype": "Data",
+   "label": "Site",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1,
+   "description": "The client's registered workspace hostname, for example acme.vest.com."
+  },
+  {
+   "fieldname": "contact_email",
+   "fieldtype": "Data",
+   "label": "Contact email",
+   "options": "Email"
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "status",
+   "fieldtype": "Select",
+   "label": "Status",
+   "options": "Trial\nActive\nSuspended\nCancelled",
+   "default": "Trial",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "description": "Suspended and Cancelled clients can't sign in."
+  },
+  {
+   "fieldname": "paid_until",
+   "fieldtype": "Date",
+   "label": "Paid until",
+   "in_list_view": 1,
+   "description": "Set automatically from the latest payment. For a trial, enter its last day."
+  },
+  {
+   "fieldname": "grace_days",
+   "fieldtype": "Int",
+   "label": "Grace days",
+   "default": "7",
+   "description": "Days after Paid until before sign-in stops."
+  },
+  {
+   "fieldname": "section_workspace",
+   "fieldtype": "Section Break",
+   "label": "Workspace setup",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "workspace_status",
+   "fieldtype": "Select",
+   "label": "Setup status",
+   "options": "\nPending\nProvisioning\nReady\nFailed",
+   "read_only": 1,
+   "in_standard_filter": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "workspace_owner",
+   "fieldtype": "Data",
+   "label": "Workspace owner",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "workspace_country",
+   "fieldtype": "Link",
+   "options": "Country",
+   "label": "Country",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "workspace_timezone",
+   "fieldtype": "Data",
+   "label": "Time zone",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "provisioning_id",
+   "fieldtype": "Data",
+   "hidden": 1,
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_plan",
+   "fieldtype": "Section Break",
+   "label": "Plan and permissions"
+  },
+  {
+   "fieldname": "plan",
+   "fieldtype": "Link",
+   "label": "Plan",
+   "options": "Vest Plan",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "permissions_html",
+   "fieldtype": "HTML",
+   "label": "Permissions"
+  },
+  {
+   "fieldname": "overrides",
+   "fieldtype": "Table",
+   "label": "Changes to the plan",
+   "options": "Vest Client Override",
+   "hidden": 1
+  },
+  {
+   "fieldname": "section_payments",
+   "fieldtype": "Section Break",
+   "label": "Payments"
+  },
+  {
+   "fieldname": "payments",
+   "fieldtype": "Table",
+   "label": "Payments",
+   "options": "Vest Client Payment"
+  },
+  {
+   "fieldname": "section_access",
+   "fieldtype": "Section Break",
+   "label": "Access on the client site",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "included_apps",
+   "fieldtype": "Small Text",
+   "label": "Apps",
+   "read_only": 1
+  },
+  {
+   "fieldname": "included_modules",
+   "fieldtype": "Small Text",
+   "label": "Modules",
+   "read_only": 1
+  },
+  {
+   "fieldname": "column_break_2",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "sync_status",
+   "fieldtype": "Data",
+   "label": "Last applied",
+   "read_only": 1,
+   "no_copy": 1
+  },
+  {
+   "fieldname": "section_notes",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "notes",
+   "fieldtype": "Text",
+   "label": "Notes"
+  },
+  {
+   "fieldname": "applied_policy_revision",
+   "fieldtype": "Data",
+   "label": "Applied policy revision",
+   "read_only": 1,
+   "no_copy": 1,
+   "hidden": 1
+  }
+ ],
+ "module": "Vest Support",
+ "name": "Vest Client",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "title_field": "client_name",
+ "track_changes": 1
+}

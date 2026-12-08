@@ -1,0 +1,22 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item"
+ ],
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Menu item",
+   "options": "Vest Permission Item",
+   "reqd": 1,
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "module": "Vest Support",
+ "name": "Vest Plan Item",
+ "permissions": []
+}

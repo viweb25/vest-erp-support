@@ -1,0 +1,91 @@
+{
+ "autoname": "prompt",
+ "description": "One side-menu item of a client app, as a checkbox in plans and clients. Kept in sync with the apps' menus.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "label",
+  "app",
+  "module",
+  "section",
+  "column_break_1",
+  "link_type",
+  "link_to",
+  "sort_order",
+  "removed"
+ ],
+ "fields": [
+  {
+   "fieldname": "label",
+   "fieldtype": "Data",
+   "label": "Label",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "app",
+   "fieldtype": "Data",
+   "label": "App",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "module",
+   "fieldtype": "Link",
+   "label": "Module",
+   "options": "Module Def",
+   "reqd": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "section",
+   "fieldtype": "Data",
+   "label": "Section",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "link_type",
+   "fieldtype": "Select",
+   "label": "Type",
+   "options": "DocType\nReport\nPage\nWorkspace\nDashboard\nURL",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "link_to",
+   "fieldtype": "Data",
+   "label": "Opens",
+   "reqd": 1
+  },
+  {
+   "fieldname": "sort_order",
+   "fieldtype": "Int",
+   "label": "Sort order"
+  },
+  {
+   "fieldname": "removed",
+   "fieldtype": "Check",
+   "label": "Removed",
+   "description": "No longer in the app's menu. Kept so existing plans stay valid."
+  }
+ ],
+ "in_create": 1,
+ "module": "Vest Support",
+ "name": "Vest Permission Item",
+ "naming_rule": "Set by user",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "title_field": "label"
+}

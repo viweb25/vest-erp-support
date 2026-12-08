@@ -1,0 +1,97 @@
+{
+ "autoname": "field:plan_name",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "plan_name",
+  "price",
+  "billing_period",
+  "column_break_1",
+  "disabled",
+  "is_trial_plan",
+  "description",
+  "section_permissions",
+  "permissions_html",
+  "items"
+ ],
+ "fields": [
+  {
+   "fieldname": "plan_name",
+   "fieldtype": "Data",
+   "label": "Plan",
+   "reqd": 1,
+   "unique": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "billing_period",
+   "fieldtype": "Select",
+   "label": "Billing period",
+   "options": "Monthly\nQuarterly\nHalf-yearly\nYearly",
+   "default": "Monthly",
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "disabled",
+   "fieldtype": "Check",
+   "label": "Disabled",
+   "description": "Disabled plans can't be chosen for clients. Clients already on it keep it."
+  },
+  {
+   "fieldname": "is_trial_plan",
+   "fieldtype": "Check",
+   "label": "Use for new sign-ups",
+   "description": "New companies that sign up start a trial on this plan. Only one plan can have this."
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Small Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_permissions",
+   "fieldtype": "Section Break",
+   "label": "What this plan includes"
+  },
+  {
+   "fieldname": "permissions_html",
+   "fieldtype": "HTML",
+   "label": "Permissions"
+  },
+  {
+   "fieldname": "items",
+   "fieldtype": "Table",
+   "label": "Included menu items",
+   "options": "Vest Plan Item",
+   "hidden": 1
+  }
+ ],
+ "module": "Vest Support",
+ "name": "Vest Plan",
+ "naming_rule": "By fieldname",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "write": 1,
+   "create": 1,
+   "delete": 1,
+   "report": 1,
+   "export": 1,
+   "print": 1,
+   "email": 1,
+   "share": 1
+  }
+ ],
+ "title_field": "plan_name"
+}

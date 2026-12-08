@@ -1,0 +1,726 @@
+/* Vest Support (the control site): the permission checkbox tree on Plans and Clients, and the
+   dashboard (see vest_support.bundle.js). */
+
+.vest-pt {
+	display: grid;
+	gap: 12px;
+	font-family: var(--vest-font, inherit);
+	color: var(--vest-ink, inherit);
+}
+
+.vest-pt__bar {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	position: sticky;
+	top: 0;
+	z-index: 2;
+	padding: 8px 0;
+	background: var(--vest-surface, var(--bg-color));
+}
+
+.vest-pt__search {
+	max-width: 280px;
+}
+
+.vest-pt__total {
+	margin-left: auto;
+	color: var(--vest-ink-muted, var(--text-muted));
+	font-size: 12px;
+}
+
+.vest-pt__app {
+	border: 1px solid var(--vest-border, var(--border-color));
+	border-radius: var(--vest-radius-sm, 8px);
+	overflow: hidden;
+}
+
+.vest-pt__app-head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 10px 14px;
+	background: var(--vest-surface-2, var(--subtle-fg));
+	border-bottom: 1px solid var(--vest-border, var(--border-color));
+}
+
+.vest-pt__app-head strong {
+	font-size: 14px;
+}
+
+.vest-pt__note {
+	margin: 0;
+	padding: 9px 14px;
+	border-bottom: 1px solid var(--vest-border, var(--border-color));
+	background: var(--vest-purple-soft, var(--subtle-fg));
+	color: var(--vest-ink-2, var(--text-color));
+	font-size: 12.5px;
+}
+
+.vest-pt__module + .vest-pt__module {
+	border-top: 1px solid var(--vest-border, var(--border-color));
+}
+
+.vest-pt__head {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding: 8px 14px;
+}
+
+.vest-pt__toggle {
+	display: flex;
+	flex: 1;
+	align-items: center;
+	gap: 8px;
+	padding: 0;
+	border: 0;
+	background: none;
+	color: inherit;
+	font-weight: 600;
+	text-align: left;
+}
+
+.vest-pt__toggle::before {
+	content: "▸";
+	color: var(--vest-ink-muted, var(--text-muted));
+	transition: transform 0.15s;
+}
+
+.vest-pt__module.is-open .vest-pt__toggle::before {
+	transform: rotate(90deg);
+}
+
+.vest-pt__count {
+	margin-left: auto;
+	color: var(--vest-ink-muted, var(--text-muted));
+	font-size: 12px;
+	font-weight: 400;
+}
+
+.vest-pt__body {
+	display: none;
+	padding: 4px 14px 14px 38px;
+}
+
+.vest-pt__module.is-open .vest-pt__body {
+	display: grid;
+	gap: 10px;
+}
+
+.vest-pt__section-label {
+	margin-bottom: 4px;
+	color: var(--vest-ink-muted, var(--text-muted));
+	font-size: 11px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+}
+
+.vest-pt__items {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+	gap: 2px 16px;
+}
+
+.vest-pt__item {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	margin: 0;
+	padding: 4px 6px;
+	border-radius: 6px;
+	font-weight: 400;
+	cursor: pointer;
+}
+
+.vest-pt__item:hover {
+	background: var(--vest-surface-2, var(--subtle-fg));
+}
+
+.vest-pt__item small {
+	color: var(--vest-ink-muted, var(--text-muted));
+}
+
+.vest-pt__badge {
+	padding: 0 6px;
+	border-radius: 10px;
+	font-size: 11px;
+}
+
+.vest-pt__badge.is-added {
+	background: var(--vest-accent-soft, #e8f5e9);
+	color: var(--vest-accent, #1b5e20);
+	font-weight: 600;
+}
+
+.vest-pt__badge.is-removed {
+	background: var(--vest-danger-soft, #fdecea);
+	color: var(--vest-danger, #b71c1c);
+	font-weight: 600;
+}
+
+.vest-pt input[type="checkbox"] {
+	margin: 0;
+}
+
+/* ======================================================================================= */
+/* Vest Support dashboard (page vest-support)                                              */
+/* ======================================================================================= */
+
+/* the dashboard draws its own header */
+#page-vest-support .page-head {
+	display: none !important;
+}
+
+#page-vest-support .page-body {
+	padding-top: 28px;
+}
+
+#page-vest-support .layout-main-section {
+	border: 0;
+	background: transparent;
+	box-shadow: none;
+}
+
+/* one column that may shrink: long notes and tables must not widen the page */
+.vx-support {
+	grid-template-columns: minmax(0, 1fr);
+}
+
+.vx-support .vx-section__title {
+	flex-wrap: wrap;
+}
+
+/* five figures fit on one row */
+.vx-support .vx-kpis {
+	grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+}
+
+.vx-support .vx-section__note {
+	white-space: normal;
+}
+
+.vx-support .vx-hello h1 {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.vx-support .vx-hello h1::before {
+	content: "";
+	width: 40px;
+	height: 40px;
+	flex-shrink: 0;
+	border-radius: 12px;
+	background: url("/assets/company_erp/images/vest-support.svg") center / cover no-repeat;
+	box-shadow: 0 8px 18px -10px rgb(23 29 43 / 60%);
+}
+
+.vx-muted {
+	color: var(--vest-ink-muted);
+	font-size: 12px;
+}
+
+.is-red {
+	color: var(--vest-red) !important;
+}
+
+/* ---- client apps: one card per app, with the share of live clients that use it ---------- */
+
+.vx-sapps {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+	gap: 16px;
+}
+
+.vx-sapp {
+	position: relative;
+	display: grid;
+	gap: 14px;
+	padding: 18px 20px;
+	overflow: hidden;
+	border: 1px solid var(--vest-border);
+	border-radius: var(--vest-radius);
+	background: var(--vest-surface);
+	box-shadow: var(--vest-shadow-sm);
+	color: var(--vest-ink);
+	font-family: var(--vest-font);
+	text-align: left;
+	cursor: pointer;
+	animation: vx-rise 0.45s var(--vest-ease) both;
+	animation-delay: calc(var(--i, 0) * 60ms);
+	transition: transform 0.2s var(--vest-ease), box-shadow 0.2s, border-color 0.2s;
+}
+
+.vx-sapp::after {
+	content: "";
+	position: absolute;
+	top: -46px;
+	right: -46px;
+	width: 120px;
+	height: 120px;
+	border-radius: 50%;
+	background: var(--tone-soft);
+	opacity: 0.7;
+	transition: transform 0.4s var(--vest-ease);
+}
+
+.vx-sapp > * {
+	position: relative;
+	z-index: 1;
+}
+
+.vx-sapp:hover {
+	border-color: var(--vest-border-strong);
+	box-shadow: var(--vest-shadow-hover);
+	transform: translateY(-3px);
+}
+
+.vx-sapp:hover::after {
+	transform: scale(1.25);
+}
+
+.vx-sapp.is-on {
+	border-color: var(--tone);
+	box-shadow: 0 0 0 3px var(--tone-soft), var(--vest-shadow-sm);
+}
+
+.vx-sapp__head {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+
+.vx-sapp__logo {
+	display: grid;
+	flex-shrink: 0;
+	place-items: center;
+	width: 44px;
+	height: 44px;
+	overflow: hidden;
+	border-radius: 13px;
+	box-shadow: 0 8px 16px -10px rgb(23 29 43 / 55%);
+	transition: transform 0.35s var(--vest-ease);
+}
+
+.vx-sapp:hover .vx-sapp__logo {
+	transform: rotate(-6deg) scale(1.05);
+}
+
+.vx-sapp__logo img {
+	width: 100%;
+	height: 100%;
+}
+
+.vx-sapp__text {
+	display: grid;
+	min-width: 0;
+}
+
+.vx-sapp__text strong {
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.vx-sapp__text small,
+.vx-sapp__count small {
+	color: var(--vest-ink-muted);
+	font-size: 12px;
+}
+
+.vx-sapp__count {
+	display: flex;
+	align-items: baseline;
+	gap: 8px;
+}
+
+.vx-sapp__count b {
+	font-size: 28px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+	line-height: 1;
+	font-variant-numeric: tabular-nums;
+}
+
+.vx-sapp__bar {
+	height: 6px;
+	overflow: hidden;
+	border-radius: 999px;
+	background: var(--vest-surface-3, var(--vest-surface-2));
+}
+
+.vx-sapp__bar i {
+	display: block;
+	width: var(--w);
+	height: 100%;
+	border-radius: inherit;
+	background: var(--tone);
+	animation: vx-grow 0.9s 0.2s var(--vest-ease) both;
+}
+
+@keyframes vx-grow {
+	from {
+		width: 0;
+	}
+}
+
+.vx-sapp__go {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	color: var(--tone);
+	font-size: 12.5px;
+	font-weight: 600;
+}
+
+.vx-sapp__go svg {
+	width: 13px;
+	height: 13px;
+	stroke: currentColor;
+	transition: transform 0.2s var(--vest-ease);
+}
+
+.vx-sapp:hover .vx-sapp__go svg {
+	transform: translateY(2px);
+}
+
+/* ---- the app chips: ERP, CRM, HR, Admin ------------------------------------------------ */
+
+.vx-crow__apps {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.vx-capp {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 7px;
+	border: 1px solid transparent;
+	border-radius: 999px;
+	font-family: var(--vest-font);
+	font-size: 11px;
+	font-weight: 600;
+	line-height: 1.5;
+	white-space: nowrap;
+}
+
+.vx-capp.is-on {
+	border-color: color-mix(in srgb, var(--tone) 28%, transparent);
+	background: var(--tone-soft);
+	color: var(--tone);
+}
+
+.vx-capp.is-off {
+	border-color: var(--vest-border);
+	border-style: dashed;
+	color: var(--vest-ink-faint, var(--vest-ink-muted));
+	text-decoration: line-through;
+}
+
+.vx-capp svg {
+	width: 11px;
+	height: 11px;
+	stroke: currentColor;
+}
+
+.vx-sfilter {
+	cursor: pointer;
+}
+
+/* ---- clients table ----------------------------------------------------------------------- */
+
+.vx-support__mid {
+	align-items: start;
+}
+
+.vx-ctable {
+	padding-bottom: 10px;
+	container-type: inline-size;
+}
+
+.vx-ctable .vx-card__head {
+	flex-wrap: wrap;
+}
+
+.vx-ctable__search {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	height: 38px;
+	padding: 0 12px;
+	border: 1px solid var(--vest-border);
+	border-radius: 999px;
+	background: var(--vest-surface-2);
+	color: var(--vest-ink-muted);
+	transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+.vx-ctable__search:focus-within {
+	border-color: var(--vest-accent);
+	box-shadow: 0 0 0 3px var(--vest-accent-ring, var(--vest-accent-soft));
+}
+
+.vx-ctable__search svg {
+	width: 14px;
+	height: 14px;
+	stroke: currentColor;
+}
+
+.vx-ctable__search input {
+	width: 180px;
+	border: 0;
+	outline: 0;
+	background: transparent;
+	color: var(--vest-ink);
+	font-size: 13px;
+}
+
+.vx-crow {
+	display: grid;
+	grid-template-columns:
+		minmax(170px, 1.8fr) minmax(96px, 1fr) minmax(120px, 1.9fr) minmax(110px, 1fr)
+		minmax(96px, 1fr) minmax(96px, 0.8fr) 116px;
+	align-items: center;
+	gap: 14px;
+	padding: 10px 12px;
+	border-radius: 12px;
+	animation: vx-rise 0.4s var(--vest-ease) both;
+	animation-delay: calc(var(--i, 0) * 35ms);
+	transition: background 0.15s;
+}
+
+.vx-crow:not(.vx-crow--head):hover {
+	background: var(--vest-surface-2);
+}
+
+.vx-crow + .vx-crow:not(.vx-crow--head) {
+	border-top: 1px solid var(--vest-border);
+}
+
+.vx-crow--head {
+	padding-top: 0;
+	padding-bottom: 8px;
+	color: var(--vest-ink-muted);
+	font-size: 11.5px;
+	font-weight: 600;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	animation: none;
+}
+
+.vx-crow__client {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+	min-width: 0;
+	color: var(--vest-ink) !important;
+	text-decoration: none !important;
+}
+
+.vx-crow__client:hover strong {
+	color: var(--vest-accent);
+}
+
+.vx-crow__cell {
+	display: grid;
+	min-width: 0;
+}
+
+.vx-crow__cell strong {
+	overflow: hidden;
+	color: var(--vest-ink);
+	font-size: 13.5px;
+	font-weight: 600;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.vx-crow__cell small {
+	color: var(--vest-ink-muted);
+	font-size: 12px;
+}
+
+.vx-crow__cell .vx-badge {
+	justify-self: start;
+}
+
+.vx-crow__actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 6px;
+}
+
+.vx-iconbtn {
+	display: inline-grid;
+	place-items: center;
+	width: 34px;
+	height: 34px;
+	padding: 0;
+	border: 1px solid var(--vest-border);
+	border-radius: 50%;
+	background: var(--vest-surface);
+	color: var(--vest-ink-2, var(--vest-ink)) !important;
+	cursor: pointer;
+	transition: background 0.15s, color 0.15s, border-color 0.15s, transform 0.2s var(--vest-ease);
+}
+
+.vx-iconbtn svg {
+	width: 15px;
+	height: 15px;
+	stroke: currentColor;
+}
+
+.vx-iconbtn:hover {
+	border-color: var(--vest-dark);
+	background: var(--vest-dark);
+	color: var(--vest-dark-ink) !important;
+	transform: translateY(-2px);
+}
+
+.vx-ctable .vx-empty svg {
+	width: 28px;
+	height: 28px;
+	stroke: currentColor;
+}
+
+/* a narrow table: each client becomes a small card */
+@container (max-width: 920px) {
+	.vx-crow--head {
+		display: none;
+	}
+
+	.vx-crow {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 10px 14px;
+	}
+
+	.vx-crow__client,
+	.vx-crow__apps {
+		grid-column: 1 / -1;
+	}
+
+	.vx-crow__actions {
+		grid-column: 1 / -1;
+		justify-content: flex-start;
+	}
+}
+
+/* ---- plans -------------------------------------------------------------------------------- */
+
+.vx-splans {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+	gap: 16px;
+}
+
+.vx-splan {
+	display: grid;
+	align-content: start;
+	gap: 10px;
+	padding: 18px 20px;
+	border: 1px solid var(--vest-border);
+	border-radius: var(--vest-radius);
+	background: var(--vest-surface);
+	box-shadow: var(--vest-shadow-sm);
+	color: var(--vest-ink) !important;
+	text-decoration: none !important;
+	animation: vx-rise 0.45s var(--vest-ease) both;
+	animation-delay: calc(var(--i, 0) * 50ms);
+	transition: transform 0.2s var(--vest-ease), box-shadow 0.2s, border-color 0.2s;
+}
+
+.vx-splan:hover {
+	border-color: var(--vest-accent);
+	box-shadow: var(--vest-shadow-hover);
+	transform: translateY(-3px);
+}
+
+.vx-splan.is-disabled {
+	opacity: 0.65;
+}
+
+.vx-splan__head {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 8px;
+}
+
+.vx-splan__head strong {
+	margin-right: auto;
+	font-size: 15px;
+	font-weight: 600;
+}
+
+.vx-splan__price {
+	display: flex;
+	align-items: baseline;
+	gap: 6px;
+}
+
+.vx-splan__price b {
+	font-size: 24px;
+	font-weight: 700;
+	letter-spacing: -0.02em;
+}
+
+.vx-splan__price small,
+.vx-splan__foot {
+	color: var(--vest-ink-muted);
+	font-size: 12.5px;
+}
+
+.vx-splan__foot {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.vx-splan__foot svg {
+	width: 13px;
+	height: 13px;
+	stroke: currentColor;
+}
+
+.vx-splan--new {
+	place-content: center;
+	justify-items: center;
+	min-height: 150px;
+	border-style: dashed;
+	background: transparent;
+	box-shadow: none;
+	color: var(--vest-ink-muted) !important;
+	font-weight: 600;
+}
+
+.vx-splan--new svg {
+	width: 26px;
+	height: 26px;
+	padding: 4px;
+	border-radius: 50%;
+	background: var(--vest-accent-soft);
+	color: var(--vest-accent);
+	stroke: currentColor;
+	transition: transform 0.3s var(--vest-ease);
+}
+
+.vx-splan--new:hover svg {
+	transform: rotate(90deg);
+}
+
+/* Client users: a person, their workspace and their apps fit without scrolling sideways. The
+   activity area (last change, comments, likes) says nothing about people read from workspaces,
+   and the Status column already shows who is blocked. */
+body.vest-v-list[data-vx-doctype="Vest Client User"] .frappe-list .level-right {
+	display: none;
+}
+
+/* ---- signed in recently ------------------------------------------------------------------- */
+
+.vx-speople .vx-rows {
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+	column-gap: 8px;
+}

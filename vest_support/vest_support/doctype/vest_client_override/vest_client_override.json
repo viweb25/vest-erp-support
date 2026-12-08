@@ -1,0 +1,37 @@
+{
+ "doctype": "DocType",
+ "editable_grid": 1,
+ "engine": "InnoDB",
+ "field_order": [
+  "item",
+  "allow",
+  "price"
+ ],
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "label": "Menu item",
+   "options": "Vest Permission Item",
+   "reqd": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "allow",
+   "fieldtype": "Check",
+   "label": "Allowed",
+   "in_list_view": 1,
+   "description": "Ticked: added on top of the plan. Unticked: removed from the plan."
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "label": "Price",
+   "in_list_view": 1
+  }
+ ],
+ "istable": 1,
+ "module": "Vest Support",
+ "name": "Vest Client Override",
+ "permissions": []
+}

@@ -1,0 +1,88 @@
+{
+ "autoname": "hash",
+ "description": "A person who can sign in to a client's workspace, read from the workspace every five minutes. Access is per client; the client's own admins manage their people in Vest Admin.",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "full_name",
+  "email",
+  "client",
+  "column_break_1",
+  "last_login",
+  "last_active",
+  "enabled_in_workspace"
+ ],
+ "fields": [
+  {
+   "fieldname": "full_name",
+   "fieldtype": "Data",
+   "label": "Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "email",
+   "fieldtype": "Data",
+   "label": "Email",
+   "options": "Email",
+   "reqd": 1,
+   "read_only": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "client",
+   "fieldtype": "Link",
+   "label": "Client",
+   "options": "Vest Client",
+   "reqd": 1,
+   "read_only": 1,
+   "search_index": 1,
+   "in_list_view": 1,
+   "in_standard_filter": 1
+  },
+  {
+   "fieldname": "column_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "last_login",
+   "fieldtype": "Datetime",
+   "label": "Last sign-in",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "last_active",
+   "fieldtype": "Datetime",
+   "label": "Last active",
+   "description": "When they last used the apps.",
+   "read_only": 1,
+   "in_list_view": 1
+  },
+  {
+   "fieldname": "enabled_in_workspace",
+   "fieldtype": "Check",
+   "label": "Enabled in the workspace",
+   "default": "1",
+   "read_only": 1,
+   "description": "Set by the client's own admin, in Vest Admin in their workspace."
+  }
+ ],
+ "in_create": 1,
+ "module": "Vest Support",
+ "name": "Vest Client User",
+ "naming_rule": "Random",
+ "permissions": [
+  {
+   "role": "System Manager",
+   "read": 1,
+   "report": 1,
+   "export": 1
+  }
+ ],
+ "show_title_field_in_link": 1,
+ "sort_field": "last_active",
+ "sort_order": "DESC",
+ "title_field": "full_name",
+ "track_changes": 1
+}

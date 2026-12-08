@@ -1,0 +1,19 @@
+[project]
+name = "vest_support"
+authors = [{name = "Vest", email = "admin@viwebsync.com"}]
+description = "Subscription and workspace management for Vest"
+requires-python = ">=3.14"
+readme = "README.md"
+dynamic = ["version"]
+
+[build-system]
+requires = ["flit_core >=3.4,<4"]
+build-backend = "flit_core.buildapi"
+
+[tool.ruff]
+line-length = 110
+target-version = "py314"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "tab"
